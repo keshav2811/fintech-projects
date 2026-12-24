@@ -1,0 +1,55 @@
+{
+  "assumptions": {
+    "review_cost": 5.0,
+    "recovery_rate": 1.0
+  },
+  "validation": {
+    "Logistic, no weights": {
+      "val_average_precision": 0.6235602337565976,
+      "val_cost_at_0.5": 7964.890000000001,
+      "val_cost_at_best": 4884.33
+    },
+    "Logistic, class weights": {
+      "val_average_precision": 0.7532081526042751,
+      "val_cost_at_0.5": 12811.74,
+      "val_cost_at_best": 4756.860000000001
+    },
+    "Random forest, class weights": {
+      "val_average_precision": 0.7752413895331391,
+      "val_cost_at_0.5": 5010.45,
+      "val_cost_at_best": 4356.35
+    },
+    "Gradient boosting, class weights": {
+      "val_average_precision": 0.7779685511306186,
+      "val_cost_at_0.5": 4794.1,
+      "val_cost_at_best": 4724.860000000001
+    }
+  },
+  "chosen_model": "Gradient boosting, class weights",
+  "test": {
+    "rows": 56746,
+    "average_precision": 0.795427260381198,
+    "random_baseline_average_precision": 0.0013040566735981391,
+    "cost_with_no_model": 7727.67,
+    "default_threshold": {
+      "threshold": 0.5,
+      "alerts": 76,
+      "frauds": 74,
+      "caught": 58,
+      "false_alarms": 18,
+      "precision": 0.7631578947368421,
+      "recall": 0.7837837837837838,
+      "cost": 3015.0499999999997
+    },
+    "cost_based_threshold": {
+      "threshold": 0.9145489826543022,
+      "alerts": 61,
+      "frauds": 74,
+      "caught": 53,
+      "false_alarms": 8,
+      "precision": 0.8688524590163934,
+      "recall": 0.7162162162162162,
+      "cost": 3196.7900000000004
+    }
+  }
+}
