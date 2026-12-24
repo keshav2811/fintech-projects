@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech projects</title>
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#17211c;--muted:#5b665f;--line:#d9ded9;--accent:#0b6b4a;--on:#fff;--bad:#b3261e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#111614;--card:#1a211e;--ink:#e8eeea;--muted:#9caaa2;--line:#2f3a35;--accent:#57c79b;--on:#08130e;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 16px}h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:24px 0 8px}
+p{margin:0 0 16px;color:var(--muted);max-width:65ch}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go,[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+form,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--accent)}
+output{display:block;margin-top:16px;min-height:24px}
+.big{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{display:block;font-size:14px;color:var(--muted)}
+.err{color:var(--bad)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--muted);font-weight:500}
+.n{text-align:right}
+</style>
+</head>
+<body><main>
+<h1>Fintech projects</h1>
+<div role="tablist" aria-label="Projects">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true">Credit risk</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false">Fraud detection</button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false">Payments ledger</button>
+</div>
+
+<section role="tabpanel" id="p1" aria-labelledby="t1">
+<h2>Will this loan default?</h2>
+<p>A logistic regression trained on 24,308 real loans. A demonstration, not a lending decision.</p>
+<form id="credit">
+<label>Age<input name="age" type="number" min="18" max="100" value="28" required></label>
+<label>Yearly income<input name="income" type="number" min="1000" value="55000" required></label>
+<label>Loan amount<input name="amount" type="number" min="100" value="12000" required></label>
+<label>Loan purpose<select name="purpose"><option value="MEDICAL">Medical<option value="EDUCATION">Education<option value="PERSONAL">Personal<option value="VENTURE">Business venture<option value="HOMEIMPROVEMENT">Home improvement<option value="DEBTCONSOLIDATION">Debt consolidation</select></label>
+<label>Home<select name="home"><option value="RENT">Rents<option value="MORTGAGE">Has a mortgage<option value="OWN">Owns<option value="OTHER">Other</select></label>
+<label>Years in current job<input name="years_in_job" type="number" min="0" max="80" step="any" value="4" required></label>
+<label>Years of credit history<input name="credit_history_years" type="number" min="0" max="80" step="any" value="5" required></label>
+<label>Defaulted before<select name="prior_default"><option value="">No<option value="1">Yes</select></label>
+<button class="go">Score application</button>
+</form>
+<output id="creditOut" aria-live="polite"></output>
+</section>
+
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<h2>How strict should fraud alerts be?</h2>
+<p>Results on <span id="txCount">later</span> transactions the model never saw. Lower the threshold to catch more fraud at the price of more false alarms.</p>
+<label>Alert threshold: <span id="thLabel"></span><input id="th" type="range" min="0.01" max="1" step="0.01"></label>
+<div class="grid" id="stats" style="margin-top:16px"></div>
+<h3>Check one real transaction</h3>
+<p>Drawn from a sample of 100 test transactions, 25 of them fraud.</p>
+<button class="go" id="draw">Draw a transaction</button>
+<output id="drawOut" aria-live="polite"></output>
+</section>
+
+<section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<h2>Move money without losing any</h2>
+<p>Two demo accounts on a real PostgreSQL ledger. Every movement is an equal debit and credit.</p>
+<button class="go" id="start">Open two accounts</button>
+<div id="ledger" hidden>
+<div class="grid" id="balances"></div>
+<h3>Transfer from Asha to Ravi</h3>
+<form id="transfer">
+<label>Amount in rupees<input name="amount" type="number" min="0.01" step="0.01" max="10000000" value="250" required></label>
+<button class="go">Send</button>
+<button type="button" id="again" disabled>Retry the last request</button>
+<button type="button" id="undo" disabled>Reverse it</button>
+</form>
+<output id="ledgerOut" aria-live="polite"></output>
+<h3>Asha's statement</h3>
+<div class="scroll"><table><thead><tr><th>Entry<th>Type<th class="n">Amount</thead><tbody id="entries"></tbody></table></div>
+</div>
+<output id="startOut" aria-live="polite"></output>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pct = x => (100 * x).toFixed(1) + "%";
+const num = x => Math.round(x).toLocaleString("en-IN");
+const rupees = p => (p / 100).toLocaleString("en-IN", {style: "currency", currency: "INR"});
+
+async function api(path, body, key) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", body: JSON.stringify(body),
+    headers: {"Content-Type": "application/json", ...(key && {"Idempotency-Key": key})}});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error?.message || data.detail?.[0]?.msg || "Something went wrong. Try again.");
+  return {data, replayed: r.headers.get("Idempotent-Replayed") === "true"};
+}
+// crypto.randomUUID needs https or localhost, so build the key from random bytes
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+function say(id, text, bad) { $(id).textContent = text; $(id).classList.toggle("err", !!bad); }
+function stats(id, items) {
+  $(id).replaceChildren(...items.map(([label, value]) => {
+    const d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("div");
+    d.className = "stat"; s.textContent = label; b.className = "big"; b.textContent = value;
+    d.append(s, b); return d; }));
+}
+
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function show(tab) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  }
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => show(t);
+  t.onkeydown = e => {
+    const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+    if (step) { const n = tabs[(i + step + tabs.length) % tabs.length]; show(n); n.focus(); }
+  };
+});
+show(tabs[0]);
+
+$("credit").onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  for (const k of ["age", "income", "amount", "years_in_job", "credit_history_years"]) f[k] = Number(f[k]);
+  f.prior_default = !!f.prior_default;
+  try {
+    const {data} = await api("/api/credit/score", f);
+    say("creditOut", ""); const g = document.createElement("div");
+    g.className = "grid"; g.id = "creditStats"; $("creditOut").append(g);
+    stats("creditStats", [["Chance of default", pct(data.default_probability)], ["Credit score (higher is safer)", data.score]]);
+  } catch (err) { say("creditOut", err.message, true); }
+};
+
+let asked = 0;
+async function threshold(value) {
+  const mine = ++asked;
+  try {
+    const {data: d} = await api("/api/fraud/threshold" + (value === undefined ? "" : "?threshold=" + value));
+    if (mine !== asked) return;   // a newer slider position is already loading
+    if (value === undefined) $("th").value = d.threshold;
+    $("thLabel").textContent = Number($("th").value).toFixed(2);
+    $("txCount").textContent = num(d.transactions);
+    stats("stats", [["Frauds caught", `${d.caught} of ${d.frauds}`], ["False alarms", num(d.false_alarms)],
+      ["Alerts that are fraud", d.alerts ? pct(d.precision) : "No alerts"], [`Total cost (${num(d.cost_with_no_model)} with no model)`, num(d.cost)]]);
+  } catch (err) { $("stats").textContent = err.message; }
+}
+$("th").oninput = e => threshold(e.target.value);
+threshold();
+$("draw").onclick = async () => {
+  try {
+    const {data: d} = await api("/api/fraud/random");
+    say("drawOut", `Amount ${d.amount.toFixed(2)}, fraud score ${d.fraud_score.toFixed(3)}. The model ${d.flagged ? "flagged it" : "let it through"}, and it was ${d.actually_fraud ? "fraud" : "genuine"}: ${d.flagged === d.actually_fraud ? "correct." : "wrong."}`);
+  } catch (err) { say("drawOut", err.message, true); }
+};
+
+let asha, ravi, last, lastTx;
+async function refresh() {
+  const [a, b, e] = await Promise.all([api("/accounts/" + asha), api("/accounts/" + ravi), api(`/accounts/${asha}/entries?limit=10`)]);
+  stats("balances", [["Asha", rupees(a.data.balance)], ["Ravi", rupees(b.data.balance)]]);
+  $("entries").replaceChildren(...e.data.entries.map(x => {
+    const tr = document.createElement("tr");
+    [x.id, x.direction === "credit" ? "Money in (credit)" : "Money out (debit)", rupees(x.amount)].forEach((v, i) => {
+      const td = document.createElement("td"); td.textContent = v; if (i === 2) td.className = "n"; tr.append(td); });
+    return tr; }));
+}
+$("start").onclick = async () => {
+  $("start").disabled = true; say("startOut", "");
+  try {
+    asha = (await api("/accounts", {name: "Asha", currency: "INR"}, newKey())).data.id;
+    ravi = (await api("/accounts", {name: "Ravi", currency: "INR"}, newKey())).data.id;
+    await api("/deposits", {account_id: asha, amount: 100000, description: "Opening deposit"}, newKey());
+    await refresh(); $("ledger").hidden = false; $("start").hidden = true;
+  } catch (err) { $("start").disabled = false; say("startOut", err.message, true); }
+};
+async function send(request) {
+  try {
+    const {data, replayed} = await api("/transfers", request.body, request.key);
+    lastTx = data.id; $("undo").disabled = false;
+    say("ledgerOut", replayed ? "Same request received again: the first result was returned and no money moved." : `Sent ${rupees(request.body.amount)} to Ravi.`);
+  } catch (err) { say("ledgerOut", err.message, true); }
+  await refresh();
+}
+$("transfer").onsubmit = e => {
+  e.preventDefault();
+  last = {key: newKey(), body: {from_account_id: asha, to_account_id: ravi, amount: Math.round(Number(e.target.amount.value) * 100)}};
+  $("again").disabled = false; $("undo").disabled = true; send(last);
+};
+$("again").onclick = () => send(last);
+$("undo").onclick = async () => {
+  try { await api(`/transactions/${lastTx}/reversal`, {}, newKey()); say("ledgerOut", "Reversed with a new, opposite transaction. The original stays in the history."); }
+  catch (err) { say("ledgerOut", err.message, true); }
+  await refresh();
+};
+</script>
+</body></html>
