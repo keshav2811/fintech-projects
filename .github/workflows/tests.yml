@@ -1,0 +1,30 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env: {POSTGRES_USER: ledger, POSTGRES_PASSWORD: ledger, POSTGRES_DB: ledger}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ledger" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: cd 1-credit-risk-model && python -m pytest
+      - run: cd 2-fraud-detection-model && python -m pytest
+      - run: cd 3-payments-ledger-api && python -m pytest
+      - run: cd web && python -m pytest
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - run: curl --fail --silent --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+      - if: always()
+        run: docker compose logs
