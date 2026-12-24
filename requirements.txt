@@ -1,0 +1,10 @@
+# Projects 1 and 2, plus the test tools for all three
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+pytest==9.1.1
+httpx==0.29.0
+-r 3-payments-ledger-api/requirements.txt
