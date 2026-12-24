@@ -1,0 +1,16 @@
+{
+  "rows_raw": 32581,
+  "rows_clean": 32411,
+  "train_rows": 24308,
+  "test_rows": 8103,
+  "test_default_rate": 0.21868443786252006,
+  "cv_auc_mean": 0.8154265855989589,
+  "cv_auc_std": 0.009112392325637321,
+  "test_auc": 0.8128141899492731,
+  "test_gini": 0.6256283798985462,
+  "test_ks": 0.47986412125935907,
+  "test_brier": 0.12159570490189281,
+  "mean_predicted_pd": 0.21766421427847066,
+  "with_lender_fields_auc": 0.8752779775464383,
+  "with_lender_fields_ks": 0.6159775628397727
+}
